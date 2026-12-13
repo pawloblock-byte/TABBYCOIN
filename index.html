@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabbyCoin ($TABBY) — From Recovery to Community</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #fffdf9;
+      --espresso: #231812;
+      --muted: #655348;
+      --amber: #d97724;
+      --amber-dark: #b35b12;
+      --sage: #3d6b52;
+      --sage-soft: #eaf3ed;
+      --border: #eadbc9;
+      --shadow: 0 12px 32px rgba(35, 24, 18, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--espresso);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      color: var(--espresso);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--amber-dark);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      padding: 40px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .ca-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .ca-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-dark);
+    }
+
+    .btn-secondary {
+      background: #f3e7d8;
+      color: var(--espresso);
+    }
+
+    .btn-secondary:hover {
+      background: #e8d6c0;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero-card img {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    section {
+      margin-top: 52px;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .story-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .story-tabs button.active {
+      background: var(--espresso);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .coffee-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .coffee-btn.selected {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .pledge-output {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--sage-soft);
+      color: var(--espresso);
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .role-box {
+      margin-top: 12px;
+      padding: 10px;
+      background: #faf3ea;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>TabbyCoin ($TABBY)</span>
+      </div>
+      <nav>
+        <a href="#story">Her Story</a>
+        <a href="#coffee">Buy Her Coffee</a>
+        <a href="#cto">Community CTO</a>
+        <a href="#safety">Launch Rules</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="badge">Real Rescue • Community-Driven • Solana</span>
+          <h1>She fought back from illness. Now she brings life to $TABBY.</h1>
+          <p class="lead">
+            The friendliest cat coin on the blockchain, built for community and good vibes.
+            Launched fairly with a real survivor's story — buy her a symbolic coffee, hold $TABBY,
+            and help the community build everything around it.
+          </p>
+
+          <div class="ca-box">
+            <div>
+              <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">CONTRACT ADDRESS (PUMP.FUN / SOLANA)</div>
+              <div class="ca-code" id="caText">9FF3u44qmxSvYvZWHmEHEq6R3vcBu6ztpYLyogn5pump</div>
+            </div>
+            <button class="btn-primary" id="copyCaBtn" type="button">Copy CA</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="https://pump.fun/coin/9FF3u44qmxSvYvZWHmEHEq6R3vcBu6ztpYLyogn5pump" target="_blank" rel="noopener noreferrer"><button class="btn-primary" type="button">Buy on Pump.fun</button></a>
+            <a href="https://t.me/TbbyCoin" target="_blank" rel="noopener noreferrer"><button class="btn-secondary" type="button">Telegram</button></a>
+            <a href="https://x.com/i/lists/2131907115392369106" target="_blank" rel="noopener noreferrer"><button class="btn-secondary" type="button">X (Twitter)</button></a>
+            <a href="#coffee"><button class="btn-secondary" type="button">Buy Her a Coffee</button></a>
+            <a href="#cto"><button class="btn-secondary" type="button">Claim a Community Role</button></a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="cat.jpg" alt="TabbyCoin real cat portrait after recovery" />
+          <p class="caption">Real portrait of Tabby — resting in the sun after overcoming a hard illness.</p>
+        </div>
+      </section>
+
+      <section id="story">
+        <h2>Her Real Recovery Story</h2>
+        <p class="section-sub">Switch through the chapters of how a quiet fighter found her spark again.</p>
+
+        <div class="story-tabs">
+          <button class="btn-secondary active" data-chapter="0" type="button">1. The Heavy Days</button>
+          <button class="btn-secondary" data-chapter="1" type="button">2. First Steps Back</button>
+          <button class="btn-secondary" data-chapter="2" type="button">3. Community Warmth</button>
+        </div>
+
+        <div class="panel" id="storyBox">
+          <h3>Chapter 1: When Every Day Felt Heavy</h3>
+          <p class="lead" style="margin-bottom: 0;">
+            Illness drained her strength and dimmed the playful energy that makes a cat come alive.
+            Quiet hours on cold stone tested her endurance, yet she kept holding on day by day.
+          </p>
+        </div>
+      </section>
+
+      <section id="coffee">
+        <h2>Buy Her a Coffee &amp; Hold $TABBY</h2>
+        <p class="section-sub">
+          A playful community tradition: pick a symbolic coffee treat for Tabby, hold $TABBY to stand
+          with her comeback story, and support her ongoing care and adoption spirit.
+        </p>
+
+        <div class="panel">
+          <strong>Choose a symbolic coffee treat:</strong>
+          <div class="coffee-options">
+            <button class="btn-secondary coffee-btn selected" data-coffee="Morning Espresso" type="button">Morning Espresso</button>
+            <button class="btn-secondary coffee-btn" data-coffee="Warm Cortado" type="button">Warm Cortado</button>
+            <button class="btn-secondary coffee-btn" data-coffee="Cozy Latte" type="button">Cozy Latte</button>
+          </div>
+          <button class="btn-primary" id="pledgeBtn" type="button">Send Coffee &amp; Pledge Support</button>
+          <div class="pledge-output" id="pledgeOutput">
+            Local Community Pledges Logged on This Browser: <span id="pledgeCount">1</span> • Latest treat: Morning Espresso
+          </div>
+        </div>
+      </section>
+
+      <section id="cto">
+        <h2>Community Takeover: Build Her Socials &amp; Future</h2>
+        <p class="section-sub">
+          The coin launches clean and open — the community takes the wheel. Step up to build X,
+          Telegram, memes, and adoption outreach together.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>X &amp; Content Lead</h3>
+            <p>Set up the official X community, post recovery updates, and share daily tabby memes.</p>
+            <div class="role-box">Starter bio: "TabbyCoin ($TABBY) — Real recovery story, real community vibes."</div>
+            <button class="btn-secondary copy-role" style="margin-top: 12px;" data-text="Stepping up to help build TabbyCoin ($TABBY) X & content!" type="button">Copy Volunteer Pitch</button>
+          </div>
+
+          <div class="card">
+            <h3>Telegram &amp; Community Host</h3>
+            <p>Launch the Telegram group, welcome new holders, and keep the room warm and helpful.</p>
+            <div class="role-box">Focus: Friendly onboarding, clear pinned info, and zero spam.</div>
+            <button class="btn-secondary copy-role" style="margin-top: 12px;" data-text="Happy to help host & organize the TabbyCoin ($TABBY) community!" type="button">Copy Volunteer Pitch</button>
+          </div>
+
+          <div class="card">
+            <h3>Art, Stickers &amp; Memes</h3>
+            <p>Turn Tabby's real photo into stickers, banners, and wholesome comeback comics.</p>
+            <div class="role-box">Keep her real spirit recognizable and warm.</div>
+            <button class="btn-secondary copy-role" style="margin-top: 12px;" data-text="Making stickers & memes for TabbyCoin ($TABBY)!" type="button">Copy Volunteer Pitch</button>
+          </div>
+
+          <div class="card">
+            <h3>Adoption &amp; Care Champions</h3>
+            <p>Rally fellow cat lovers and crypto holders around care and adoption-minded community spirit.</p>
+            <div class="role-box">Community-led initiatives shaped transparently by holders.</div>
+            <button class="btn-secondary copy-role" style="margin-top: 12px;" data-text="Supporting the TabbyCoin ($TABBY) adoption & care spirit!" type="button">Copy Volunteer Pitch</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="safety">
+        <h2>Sidoor Launch Protections</h2>
+        <p class="section-sub">Configured at launch to protect branding and discourage instant snipe-and-dump loops.</p>
+
+        <div class="grid-4">
+          <div class="card">
+            <h3>Image Lock</h3>
+            <p>Enabled to protect Tabby's portrait from copycat launches on Sidoor.</p>
+          </div>
+          <div class="card">
+            <h3>Diamond Hands: 5 Min</h3>
+            <p>5-minute early sell restriction so snipers cannot buy and dump in the same breath.</p>
+          </div>
+          <div class="card">
+            <h3>No Transfers: Off</h3>
+            <p>Disabled so normal wallet-to-wallet transfers remain open.</p>
+          </div>
+          <div class="card">
+            <h3>Holders Only: Off</h3>
+            <p>Disabled so any new supporter or trader can join from the start.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      TabbyCoin ($TABBY) • Community meme &amp; story project. Not financial advice; always do your own research.
+    </footer>
+  </div>
+
+  <script>
+    const chapters = [
+      {
+        title: "Chapter 1: When Every Day Felt Heavy",
+        body: "Illness drained her strength and dimmed the playful energy that makes a cat come alive. Quiet hours on cold stone tested her endurance, yet she kept holding on day by day."
+      },
+      {
+        title: "Chapter 2: First Steps Back Into the Light",
+        body: "With patience, care, and stubborn resilience, her eyes brightened again. Stretching out in warm daylight became a small victory worth celebrating."
+      },
+      {
+        title: "Chapter 3: A Coin Built on Warmth & Community",
+        body: "Now $TABBY carries her story forward — inviting traders to buy her a coffee, hold with heart, and build the social channels and community together."
+      }
+    ];
+
+    const tabButtons = document.querySelectorAll(".story-tabs button");
+    const storyBox = document.getElementById("storyBox");
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const ch = chapters[Number(btn.dataset.chapter)];
+        storyBox.innerHTML = `<h3>${ch.title}</h3><p class="lead" style="margin-bottom:0;">${ch.body}</p>`;
+      });
+    });
+
+    const copyCaBtn = document.getElementById("copyCaBtn");
+    const caText = document.getElementById("caText").textContent.trim();
+    copyCaBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(caText);
+        copyCaBtn.textContent = "Copied!";
+        setTimeout(() => (copyCaBtn.textContent = "Copy CA"), 1600);
+      } catch {
+        copyCaBtn.textContent = "Select & Copy";
+      }
+    });
+
+    let selectedCoffee = "Morning Espresso";
+    let pledgeCount = 1;
+    const coffeeBtns = document.querySelectorAll(".coffee-btn");
+    const pledgeBtn = document.getElementById("pledgeBtn");
+    const pledgeOutput = document.getElementById("pledgeOutput");
+
+    coffeeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        coffeeBtns.forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedCoffee = btn.dataset.coffee;
+      });
+    });
+
+    pledgeBtn.addEventListener("click", () => {
+      pledgeCount += 1;
+      pledgeOutput.innerHTML = `Local Community Pledges Logged on This Browser: <span>${pledgeCount}</span> • Latest treat: ${selectedCoffee}`;
+    });
+
+    document.querySelectorAll(".copy-role").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.text;
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = old), 1600);
+        } catch {
+          btn.textContent = "Copy manually";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
